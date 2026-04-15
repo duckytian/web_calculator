@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Borja_Calculator</title>
+</head>
+<body>
+ <div class="dashboard">
+  <div class="calculator-card">
+    <div class="calculator">
+      <div class="display" id="display">
+        <div class="previous" id="previous-operand"></div>
+        <div class="current" id="current-operand">0</div>
+      </div>
+      <div class="keypad">
+        <button class="btn action-btn" id="all-clear">AC</button>
+        <button class="btn action-btn" id="backspace">⌫</button>
+        <button class="btn operator" data-operator="/">÷</button>
+        <button class="btn operator" data-operator="*">×</button>
+        
+        <button class="btn number">7</button>
+        <button class="btn number">8</button>
+        <button class="btn number">9</button>
+        <button class="btn operator" data-operator="-">−</button>
+        
+        <button class="btn number">4</button>
+        <button class="btn number">5</button>
+        <button class="btn number">6</button>
+        <button class="btn operator" data-operator="+">+</button>
+        
+        <button class="btn number">1</button>
+        <button class="btn number">2</button>
+        <button class="btn number">3</button>
+        <button class="btn equals" id="equals">=</button>
+        
+        <button class="btn number zero">0</button>
+        <button class="btn number dot">.</button>
+      </div>
+    </div>
+  </div>
+  <div class="guide-card">
+    <section class="instructions">
+      <h2>📘 USER GUIDE</h2>
+      <div class="guide-content">
+        <h3>🧮 How to Use</h3>
+        <ul>
+          <li><strong>Click</strong> number/operator buttons or use <strong>keyboard</strong> (<kbd>0-9</kbd>, <kbd>+</kbd>, <kbd>-</kbd>, <kbd>*</kbd>, <kbd>/</kbd>).</li>
+          <li>Press <span class="key-hint">=</span> or <kbd>Enter</kbd> to calculate result.</li>
+          <li><span class="key-hint">AC</span> (or <kbd>Escape</kbd>) resets everything. <span class="key-hint">⌫</span> (or <kbd>Backspace</kbd>) deletes last character.</li>
+        </ul>
+        <h3>✅ Supported Operations</h3>
+        <ul>
+          <li>Addition <strong>(+)</strong>, Subtraction <strong>(−)</strong>, Multiplication <strong>(×)</strong>, Division <strong>(÷)</strong></li>
+          <li>Decimal point support & dynamic expression preview</li>
+        </ul>
+        <h3>⚠️ Error Handling & Features</h3>
+        <ul>
+          <li><strong>Division by zero:</strong> Shows "Error" and auto-resets after 1.2 seconds with shake effect.</li>
+          <li>Active operator gets highlighted while typing (golden active state).</li>
+          <li>Equation history moves to top display after pressing '='.</li>
+          <li>Button press animations + smooth DOM updates.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>
+    <script src="script.js"></script>
+</body>
+</html>

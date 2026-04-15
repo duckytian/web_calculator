@@ -1,0 +1,269 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #c6f7e2 0%, #9ae6c2 100%);
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', monospace;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+    }
+
+    .dashboard {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: center;
+      align-items: stretch;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .calculator-card {
+      flex: 1.2;
+      min-width: 320px;
+      max-width: 480px;
+      background: transparent;
+    }
+
+    .calculator {
+      background-color: #065f46;      
+      border-radius: 36px;
+      box-shadow: 0 25px 45px rgba(0, 20, 0, 0.4), 0 0 0 1px rgba(255,255,240,0.1);
+      padding: 24px;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(0px);
+    }
+    .display {
+      background-color: #022c22;
+      border-radius: 24px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      min-height: 110px;
+      box-shadow: inset 0 5px 12px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(210, 255, 200, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      word-break: break-word;
+    }
+
+    .previous {
+      color: #86efac;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      font-family: 'Courier New', 'SF Mono', monospace;
+      min-height: 1.8rem;
+      opacity: 0.9;
+    }
+
+    .current {
+      color: #facc15;
+      font-size: 2.8rem;
+      font-weight: 800;
+      font-family: 'Courier New', 'SF Mono', monospace;
+      line-height: 1.2;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 22px;
+      font-size: 1.5rem;
+      padding: 16px 0;
+      font-weight: 700;
+      cursor: pointer;
+      background-color: #2d7a5c;
+      color: white;
+      transition: all 0.08s linear;
+      box-shadow: 0 5px 0 #043d2a;
+      font-family: monospace;
+      letter-spacing: 1px;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #043d2a;
+    }
+
+    .action-btn {
+      background-color: #b91c1c;
+      box-shadow: 0 5px 0 #7f1d1d;
+    }
+
+    .action-btn:hover {
+      background-color: #991b1b;
+    }
+
+    .operator {
+      background-color: #d97706;
+      color: #0c1f1a;
+      box-shadow: 0 5px 0 #b45309;
+      font-weight: 800;
+    }
+
+    .operator:hover {
+      background-color: #ea8c1a;
+    }
+
+    .operator.active {
+      background-color: #ffecb3;
+      color: #b45309;
+      transform: scale(0.96);
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .equals {
+      background-color: #059669;
+      box-shadow: 0 5px 0 #047857;
+      grid-row: span 2;
+    }
+
+    .equals:hover {
+      background-color: #0b946b;
+    }
+
+    .zero {
+      grid-column: span 2;
+    }
+    .btn:hover {
+      background-color: #3e9a76;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 0 #043d2a;
+    }
+    .btn:active {
+      transform: translateY(3px);
+    }
+
+    .btn-pulse {
+      animation: buttonPop 0.1s ease-in-out;
+    }
+    @keyframes buttonPop {
+      0% { transform: scale(0.92); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .error-shake {
+      animation: shakeAnim 0.27s ease-in-out 0s 2;
+      background-color: #7f1a1a30;
+      border-radius: 20px;
+    }
+    @keyframes shakeAnim {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .guide-card {
+      flex: 0.9;
+      min-width: 280px;
+      background: transparent;
+    }
+
+    .instructions {
+      background-color: #ffffff;
+      padding: 28px 26px;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.12);
+      height: 100%;
+      border-top: 8px solid #059669;
+      transition: all 0.2s;
+    }
+
+    .instructions h2 {
+      margin-bottom: 18px;
+      color: #065f46;
+      font-size: 1.65rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      border-left: 4px solid #059669;
+      padding-left: 16px;
+    }
+
+    .guide-content h3 {
+      color: #2c5e3a;
+      margin: 20px 0 10px 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .instructions ul {
+      list-style-position: inside;
+      line-height: 1.65;
+      color: #1e293b;
+      padding-left: 4px;
+    }
+
+    .instructions li {
+      margin: 10px 0;
+    }
+
+    .instructions p {
+      margin-top: 16px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .key-hint {
+      background: #eef2ff;
+      border-radius: 12px;
+      padding: 3px 10px;
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      font-size: 0.75rem;
+      border: 1px solid #cbd5e1;
+      display: inline-block;
+    }
+
+    kbd {
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-family: monospace;
+      font-weight: bold;
+      box-shadow: inset 0 1px 0 0 #fff, 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    hr {
+      margin: 12px 0;
+      border-color: #e2e8f0;
+    }
+    @media (max-width: 780px) {
+      .dashboard {
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+      }
+      .calculator-card, .guide-card {
+        max-width: 100%;
+        width: 100%;
+      }
+      .calculator {
+        padding: 18px;
+      }
+      .btn {
+        padding: 14px 0;
+        font-size: 1.3rem;
+      }
+      .current {
+        font-size: 2.2rem;
+      }
+    }
+    .footer-note {
+      display: none;
+    }
